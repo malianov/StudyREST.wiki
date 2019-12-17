@@ -33,3 +33,25 @@ outputs
 The API goals canvas and its underlying questioning method help you envision who uses the API, what they can do with it, how they do it, what they need, and what they get in return. These are the fundamental pieces of information you need to design the programming interface representing the identifed goals.
 
 Do not try to cover all use cases in one shot. Instead, focus on a small set of use cases.
+
+REST APIs are based on the REST architectural style, which relies on solid foundations that are useful to know when designing any type of API.
+
+The request is composed of the GET HTTP method and the /products/P123 path. The path is an address identifying a resource on the server; in this case, the P123 product in products . The HTTP method indicates what the consumer wants to do with this resource: GET means that they want to retrieve the resource.
+
+The first part of the response is composed of the 200 HTTP status code and its OK reason phrase. The HTTP status code tells us how the processing of the request went. The second part of the response is called the response body. It contains the content of the resource identifed by the path in the request.
+
+Basic principles of HTTP
+HTTP is the foundation of communication for the World Wide Web. It is a programming language-agnostic protocol that is designed to allow the exchange of documents (also called resources) between applications over the internet.
+
+A basic HTTP request contains an HTTP method and a resource’s path. The HTTP method indicates what is to be done with the resource identifed by the path. You have already seen two HTTP methods— GET to retrieve a resource and POST to send one. A basic REST API not only uses the HTTP protocol, it totally relies on it
+
+To let its consumers achieve their goals, a REST API allows them to manipulate resources identifed by paths using standardized HTTP methods. A resource is a functional concept. A REST API call is nothing more than an HTTP call.
+
+So, REST API represents its goals using the HTTP protocol. Goals are transposed into resource and action pairs. Resources are identifed by paths, and actions are represented by HTTP methods.
+
+
+
+
+
+
+
