@@ -80,7 +80,7 @@ so on.
 
 If you really cannot find a resource and HTTP method pair to represent your action, you can use the default POST HTTP method as a last resort.
 
-
+When choosing a property’s type, use only portable basic data types shared by programming languages, such as string, number, date, or boolean.
 
 
 
