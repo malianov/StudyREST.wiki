@@ -45,9 +45,40 @@ HTTP is the foundation of communication for the World Wide Web. It is a programm
 
 A basic HTTP request contains an HTTP method and a resource’s path. The HTTP method indicates what is to be done with the resource identifed by the path. You have already seen two HTTP methods— GET to retrieve a resource and POST to send one. A basic REST API not only uses the HTTP protocol, it totally relies on it
 
-To let its consumers achieve their goals, a REST API allows them to manipulate resources identifed by paths using standardized HTTP methods. A resource is a functional concept. A REST API call is nothing more than an HTTP call.
+To let its consumers achieve their goals, a REST API allows them to manipulate resources identified by paths using standardized HTTP methods. A resource is a functional concept. A REST API call is nothing more than an HTTP call.
 
-So, REST API represents its goals using the HTTP protocol. Goals are transposed into resource and action pairs. Resources are identifed by paths, and actions are represented by HTTP methods.
+So, REST API represents its goals using the HTTP protocol. Goals are transposed into resource and action pairs. Resources are identified by paths, and actions are represented by HTTP methods.
+
+First, we have to identify resources (functional concepts) and their relationships (how they are organized). Then we have to identify for each resource the available actions and their parameters and returns. Once this is done, we can proceed to the actual HTTP programming interface design by creating resources paths and choosing HTTP methods to represent actions.
+
+A REST API represents its goals through actions on resources. To identify an action, we take the goal’s main verb and link it to the resource to which it applies.
+
+A REST resource’s path only needs to be unique.
+
+When we add a product to the catalog resource identified by /products, we actually create a product resource using the provided product information. The HTTP method corresponding to the creation of a resource is POST .
+
+The HTTP representation of search for products in catalog using a free query is GET /products?free-query={free query}. When we search for products, we want to retrieve them, so we have to use the GET HTTP method on the /products path. To only retrieve products matching some query, like a product name or partial description, we need to pass a parameter to this request. A GET HTTP request’s parameters are usually provided as query parameters in the path.
+
+We want to retrieve the product resource identified by /products/{productId}, so we again use the GET HTTP method. The HTTP representation is therefore GET /products/{productId}. A GET resource always returns the resource corresponding to the provided path, so this action returns the content of this resource.
+
+How do we represent delete product with the HTTP protocol? The HTTP representation of this goal is simply DELETE /products/{productId}.
+
+Now can you guess what HTTP method we will use to update a product? There’s a trap here—​the HTTP representation of update product is PATCH /products/{productId}, not UPDATE /products/{productId}. The PATCH HTTP method can be used to partially update a resource.
+
+The HTTP representation of replace product is PUT /products/{productId}. The PUT HTTP method can be used to totally replace an existing resource or to create a nonexisting one and provide its identifer.
+
+So, the POST , GET , PUT , PATCH , and DELETE HTTP methods essentially map the basic CRUD functions (create, read, update, delete).
+
+* POST (and PUT in creation) Create a customer, add a meal to a menu, order goods, start a timer, save a blog post,send a message to customer service, subscribe to a service, sign a contract, open a bank account, upload a photo, share a status on a social network, and so on.
+
+* GET Read a customer, search for a French restaurant, find new friends, retrieve opened accounts for the last 3 months, download a signed contract, filter best selling books, select black-and-white photos, list friends, and so forth.
+
+* PATCH/PUT Update a customer, replace goods in an order, switch plane seat, edit an order’s delivery method, change an order’s currency, modify a debit card limit, temporarily block a credit card, and so on.
+
+* DELETE Delete a customer, cancel an order, close a case, terminate a process, stop a timer, and
+so on.
+
+If you really cannot find a resource and HTTP method pair to represent your action, you can use the default POST HTTP method as a last resort.
 
 
 
